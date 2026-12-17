@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Smart Street Light Fault Report System</title><link rel="stylesheet" href="/style.css">
+</head>
+<body>
+<header><h1>Smart Street Light Fault Report System</h1><p>Report streetlight faults and other community problems</p></header>
+<main>
+<section class="panel" id="auth">
+  <div class="tabs"><button onclick="setRole('USER')">User Login</button><button onclick="setRole('ADMIN')">Admin Login</button><button onclick="showRegister()">User Sign Up</button></div>
+  <h2 id="authTitle">User Login</h2>
+  <div id="loginFields">
+    <label>Email<input id="email" type="email"></label>
+    <label>Password<input id="password" type="password"></label>
+    <div class="captcha"><span id="captchaText">Loading...</span><button type="button" onclick="loadCaptcha()">Refresh CAPTCHA</button></div>
+    <label>Enter CAPTCHA<input id="captchaInput"></label>
+    <button class="primary" onclick="login()">Login</button>
+  </div>
+  <div id="registerFields" class="hidden">
+    <label>Full name<input id="regName"></label><label>Phone number<input id="regPhone" inputmode="numeric"></label>
+    <label>Email<input id="regEmail" type="email"></label><label>Password (minimum 8 characters)<input id="regPassword" type="password"></label>
+    <button class="primary" onclick="registerUser()">Create account</button>
+  </div>
+  <p id="message"></p>
+</section>
+<section class="panel hidden" id="userPanel">
+  <div class="bar"><h2 id="welcome"></h2><button onclick="logout()">Logout</button></div>
+  <div class="tabs"><button onclick="showUserPage('report')">Report problem</button><button onclick="showUserPage('mine')">My complaints</button></div>
+  <div id="reportPage">
+    <h3>Submit a complaint</h3>
+    <label>Category<select id="category"><option>Streetlight Fault</option><option>Road Problem</option><option>Garbage</option><option>Drainage</option><option>Water Supply</option><option>Other</option></select></label>
+    <label>Description<textarea id="description"></textarea></label>
+    <label>Location method<select id="locationMethod" onchange="toggleGps()"><option value="manual">Enter address manually</option><option value="gps">Use current GPS location</option></select></label>
+    <div id="manualLocation"><label>Area, street and landmark<textarea id="locationText"></textarea></label></div>
+    <div id="gpsLocation" class="hidden"><button type="button" onclick="getLocation()">Get current location</button><p id="gpsStatus">GPS not selected.</p></div>
+    <label>Problem photo<input id="problemPhoto" type="file" accept="image/*"></label>
+    <button class="primary" onclick="submitComplaint()">Submit complaint</button>
+  </div>
+  <div id="minePage" class="hidden"><h3>My complaints</h3><div id="myComplaints"></div></div>
+</section>
+<section class="panel hidden" id="adminPanel">
+  <div class="bar"><h2 id="adminWelcome">Admin dashboard</h2><button onclick="logout()">Logout</button></div>
+  <div class="tabs"><button onclick="loadAdminComplaints()">All complaints</button></div>
+  <div id="adminComplaints"></div>
+</section>
+</main>
+<script src="/app.js"></script>
+</body></html>
